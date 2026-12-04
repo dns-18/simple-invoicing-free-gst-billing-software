@@ -2868,11 +2868,16 @@ export default function InvoicesPage() {
                             line and in the totals (#1214). "GST 5%" over the amount on a
                             phone, a GST and an Amount column wider (#1219). */}
                         <div className="line-item__price">
-                          <span className="line-item__gst">
-                            <span className="line-item__label">GST</span> <span>{lineGstRate(gstRate)}</span>
-                          </span>
+                          {selectedProduct ? (
+                            <span className="line-item__gst">
+                              GST {lineGstRate(gstRate)}
+                            </span>
+                          ) : null}
                           <span className="line-item__amount">
-                            <span className="line-item__label">Amount</span> <strong>{formatCurrency(lineTotal, activeCurrencyCode)}</strong>
+                            <span className="line-item__label">Amount</span>{" "}
+                            <strong>
+                              {formatCurrency(lineTotal, activeCurrencyCode)}
+                            </strong>
                           </span>
                         </div>
                         <button

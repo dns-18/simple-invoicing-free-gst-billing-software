@@ -10786,13 +10786,9 @@ a.ledger-chip:focus-visible {
 
 .composer-line .line-item__gst {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 400;
-}
-
-.composer-line .line-item__gst > .line-item__label {
-  font-size: inherit;
-  font-weight: inherit;
+  white-space: nowrap;
 }
 
 /* "Amount" is said to screen readers on a phone; the figure is plain to see. */
@@ -10893,8 +10889,16 @@ a.ledger-chip:focus-visible {
     grid-row: 1;
     align-self: stretch;
   }
-
-  .composer-line .line-item__gst { grid-column: 5; color: inherit; font-size: 0.95rem; text-align: left; }
+  .composer-line .line-item__gst {
+    display: flex;
+    align-items: center;
+    grid-column: 5;
+    grid-row: 1;
+    align-self: stretch;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
   .composer-line .line-item__amount { grid-column: 6; }
   .composer-line .line-item__amount > strong { font-size: 1rem; }
 
