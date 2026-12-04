@@ -124,3 +124,37 @@ describe('Create invoice with text typed over a picked customer', () => {
     }
   });
 });
+
+/* #1372: GST is read-only and appears only after an item is selected. */
+describe('GST rate on a bill line', () => {
+  it('shows GST only when a catalogue item is selected', () => {
+    expect(page).toMatch(
+      /\{selectedProduct \? \(\s*<span className="line-item__gst">\{lineGstLabel\(gstRate\)\}<\/span>\s*\) : null\}/,
+    );
+  });
+
+  it('uses the shared GST label formatter', () => {
+    expect(page).toContain('lineGstLabel(gstRate)');
+  });
+
+  it('renders GST as plain text, not as an interactive control', () => {
+    const gstStart = page.indexOf('<span className="line-item__gst">');
+    expect(gstStart).toBeGreaterThan(-1);
+
+    const gstEnd = page.indexOf('</span>', gstStart);
+    expect(gstEnd).toBeGreaterThan(gstStart);
+
+    const gstMarkup = page.slice(gstStart, gstEnd + '</span>'.length);
+
+    expect(gstMarkup).toContain('lineGstLabel(gstRate)');
+    expect(gstMarkup).not.toMatch(/<(button|input|a)\b/);
+    expect(gstMarkup).not.toContain('tabIndex');
+    expect(gstMarkup).not.toContain('onClick');
+  });
+
+  it('keeps the Amount markup and currency calculation intact', () => {
+    expect(page).toContain(
+      '<span className="line-item__label">Amount</span> <strong>{formatCurrency(lineTotal, activeCurrencyCode)}</strong>',
+    );
+  });
+});

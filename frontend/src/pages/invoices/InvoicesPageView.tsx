@@ -89,7 +89,7 @@ import {
   initialLineDetails,
   keepLineDetailsOpen as keptLineDetailsOpen,
   lineDetailsOpen,
-  lineGstRate,
+  lineGstLabel,
   lineHasDetails,
   moreOptionsSummary,
   placeOfSupplyMode,
@@ -2869,15 +2869,10 @@ export default function InvoicesPage() {
                             phone, a GST and an Amount column wider (#1219). */}
                         <div className="line-item__price">
                           {selectedProduct ? (
-                            <span className="line-item__gst">
-                              GST {lineGstRate(gstRate)}
-                            </span>
+                            <span className="line-item__gst">{lineGstLabel(gstRate)}</span>
                           ) : null}
                           <span className="line-item__amount">
-                            <span className="line-item__label">Amount</span>{" "}
-                            <strong>
-                              {formatCurrency(lineTotal, activeCurrencyCode)}
-                            </strong>
+                            <span className="line-item__label">Amount</span> <strong>{formatCurrency(lineTotal, activeCurrencyCode)}</strong>
                           </span>
                         </div>
                         <button

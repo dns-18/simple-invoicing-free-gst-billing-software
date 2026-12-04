@@ -10838,7 +10838,7 @@ a.ledger-chip:focus-visible {
   .line-item.composer-line {
     /* "Pick one" sits beside the item box here, so its list opens right under the input (#1298). */
     --combobox-list-offset: 0px;
-    grid-template-columns: 28px minmax(0, 1.8fr) minmax(0, 112px) minmax(0, 124px) minmax(min-content, 56px) minmax(min-content, 120px) 44px;
+    grid-template-columns: 28px minmax(0, 1.8fr) minmax(0, 112px) minmax(0, 124px) minmax(min-content, 72px) minmax(min-content, 120px) 44px;
     padding: 16px;
   }
 
@@ -10880,12 +10880,11 @@ a.ledger-chip:focus-visible {
     margin: 4px 0 -8px;
     font-size: 0.85rem;
   }
-
-  .composer-line .line-item__gst,
   .composer-line .line-item__amount {
     display: grid;
     grid-template-rows: 1fr auto;
     gap: 8px;
+    grid-column: 6;
     grid-row: 1;
     align-self: stretch;
   }
@@ -10894,15 +10893,10 @@ a.ledger-chip:focus-visible {
     align-items: center;
     grid-column: 5;
     grid-row: 1;
-    align-self: stretch;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 400;
+    align-self: end;
+    min-height: 38px;
   }
-  .composer-line .line-item__amount { grid-column: 6; }
   .composer-line .line-item__amount > strong { font-size: 1rem; }
-
-  .composer-line .line-item__gst > .line-item__label,
   .composer-line .line-item__amount > .line-item__label {
     position: static;
     width: auto;
@@ -10918,14 +10912,12 @@ a.ledger-chip:focus-visible {
   }
 
   /* Level with the inputs beside them (38px; 44px on a touch-sized screen). */
-  .composer-line .line-item__gst > span:last-child,
   .composer-line .line-item__amount > strong {
     display: flex;
     align-items: center;
     min-height: 38px;
+    justify-content: flex-end;
   }
-
-  .composer-line .line-item__amount > strong { justify-content: flex-end; }
 
   .composer-line .line-item__footer > .button--icon {
     grid-column: 7;
